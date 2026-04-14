@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Suppress Vite WebSocket errors that pop up in AI Studio
+      window.addEventListener('unhandledrejection', (event) => {
+        if (event.reason && (
+          event.reason.message?.includes('WebSocket closed without opened') ||
+          event.reason.message?.includes('failed to connect to websocket')
+        )) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      });
+      // Also catch regular errors
+      window.addEventListener('error', (event) => {
+        if (event.message?.includes('WebSocket closed without opened') || 
+            event.message?.includes('failed to connect to websocket')) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

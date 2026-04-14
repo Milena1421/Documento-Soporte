@@ -1,0 +1,5 @@
+{
+  "name": "Documento Soporte i365",
+  "description": "Extracts data from invoices and PDFs to automatically generate support documents for Siigo Nube.",
+  "requestFramePermissions": []
+}
